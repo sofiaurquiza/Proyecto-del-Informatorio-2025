@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicaciones de alumnos del Informatorio</title>
+</head>
+<style> 
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+    }
+    h2 {
+        color: #2980b9;
+    }
+    p {
+        line-height: 1.6;
+    }
+    a {
+        color: #3498db;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<body>
+    <nav>
+        <li><a href="{% url 'post-list' %}">Inicio</a></li>
+        {% if user.is_authenticated %}
+                <h3>Bienvenid@, {{ user.username }}</h3>
+                <li><a href="{% url 'logout' %}">Salir</a></li>
+                <li><a href="{% url 'post-create' %}">Crear Publicacion</a></li>
+        {% else %}
+                <h3>Bienvenid@, invitado</h3>
+                <li><a href="{% url 'register' %}">Registro</a></li>
+                <li><a href="{% url 'login' %}">Inicio de sesion</a></li>
+        {% endif %}
+
+
+    </nav>
+
+    <h1>Campus de Alumnos y ex Alumnos del Informatorio</h1>
+
+        {% for post in posts %}<br>
+        
+        <h2><a href="{% url 'post-detail' post.id %}">{{post.titulo}}</a></h2><br>
+
+        {% if post.categoria%}
+            <p>Categoria: {{ post.categoria}} </p>
+        {% endif %}
+        <p>{{post.fecha_creacion}}</p><br>
+        <p>{{post.contenido}}</p>
+        <a href=""> {{post.autor}}</a>"
+
+        {% endfor %}
+    
+</body>
+</html>
